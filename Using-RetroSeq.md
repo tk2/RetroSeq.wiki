@@ -6,7 +6,22 @@ RetroSeq has 2 primary modes of opeation:
 * Genotyping
 
 ## Discovery
-In discovery mode, the goal is to find novel TEVs that are not already known.
+In discovery mode, the goal is to find novel TEVs that are not already known. You can get the usage for discovery mode by running the binary with the -discover option to produce the following usage:
+
+RetroSeq: A tool for discovery and genotyping of transposable elements from short read alignments
+Version: 0.1
+Author: Thomas Keane (thomas.keane@sanger.ac.uk)
+
+Usage: retroseq.pl -discover -bam <string> -eref <string> -output <string> [-q <int>] [-id <int>] [-len <int> -clean <yes/no>]
+    
+    -bam        BAM file of paired reads mapped to reference genome
+    -eref       Tab file with list of transposon types and the corresponding fasta file of reference sequences (e.g. SINE   /home/me/refs/SINE.fasta)
+    -output     Output file to store candidate supporting reads (required for calling step)
+    [-noclean   Do not remove intermediate output files. Default is to cleanup.]
+    [-q         Minimum mapping quality for a read mate that anchors the insertion call. Default is 30. Parameter is optional.]
+    [-id        Minmum percent ID for a match of a read to the transposon references. Default is 90.]
+    [-len       Miniumum length of a hit to the transposon references. Default is 36bp.]
+    [-rgs       Comma separated list of readgroups to operate on. Default is all.]
 
 ## Genotyping
 In genotyping mode, the goal is to take a set of known TEVs and determine if they are also present in the sample sequenced.
