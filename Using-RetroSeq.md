@@ -2,7 +2,7 @@ RetroSeq is a tool for discovery and genotyping of transposable element variants
 
 RetroSeq has 2 primary modes of opeation
 1. Discovery
-2. Genotyping
+1. Genotyping
 
 ## Discovery
 In discovery mode, the goal is to find novel TEVs that are not already known.
