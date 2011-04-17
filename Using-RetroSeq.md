@@ -12,7 +12,7 @@ RetroSeq: A tool for discovery and genotyping of transposable elements from shor
 Version: 0.1
 Author: Thomas Keane (thomas.keane@sanger.ac.uk)
 
-Usage: retroseq.pl -discover -bam <string> -eref <string> -output <string> [-q <int>] [-id <int>] [-len <int> -clean <yes/no>]
+Usage: retroseq.pl -discover -bam \<string\> -eref \<string\> -output \<string\> [-q <int>] [-id <int>] [-len <int> -clean <yes/no>]
     
     -bam        BAM file of paired reads mapped to reference genome
     -eref       Tab file with list of transposon types and the corresponding fasta file of reference sequences (e.g. SINE   /home/me/refs/SINE.fasta)
