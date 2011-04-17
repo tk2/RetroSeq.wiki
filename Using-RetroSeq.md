@@ -12,16 +12,20 @@ RetroSeq: A tool for discovery and genotyping of transposable elements from shor
 Version: 0.1
 Author: Thomas Keane (thomas.keane@sanger.ac.uk)
 
-Usage: retroseq.pl -discover -bam \<string\> -eref \<string\> -output \<string\> [-q <int>] [-id <int>] [-len <int> -clean <yes/no>]
+Usage: retroseq.pl -discover -bam \<string\> -eref \<string\> -output \<string\> [-q \<int\>] [-id \<int\>] [-len \<int\> -clean \<yes/no\>]
     
     -bam        BAM file of paired reads mapped to reference genome
-    -eref       Tab file with list of transposon types and the corresponding fasta file of reference sequences (e.g. SINE   /home/me/refs/SINE.fasta)
+    -eref       Tab delimited file with each line consisting of transposon name/ID and the corresponding fasta file of reference sequences (e.g. SINE   /home/me/refs/SINE.fasta)
     -output     Output file to store candidate supporting reads (required for calling step)
     [-noclean   Do not remove intermediate output files. Default is to cleanup.]
     [-q         Minimum mapping quality for a read mate that anchors the insertion call. Default is 30. Parameter is optional.]
     [-id        Minmum percent ID for a match of a read to the transposon references. Default is 90.]
     [-len       Miniumum length of a hit to the transposon references. Default is 36bp.]
     [-rgs       Comma separated list of readgroups to operate on. Default is all.]
+
+The discovery stage will produce an output file with lists of read pair names per TE type. Multiple discovery stage outputs can be inputted to the calling phase (i.e. to allow parallelisation of the discovery phase).
+
+#Calling
 
 ## Genotyping
 In genotyping mode, the goal is to take a set of known TEVs and determine if they are also present in the sample sequenced.
