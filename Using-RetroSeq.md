@@ -4,7 +4,7 @@ RetroSeq has 2 primary modes of opeation:
 
 * Discovery
 * Genotyping
-___
+
 ## Discovery
 In discovery mode, the goal is to find novel TEVs that are not already known. Discovery is a two stage process - initially you find candidate read pairs to support a potential call and then the second stage (or calling), you examine candidate regions for a TEV. You can get the usage for discovery mode by running the binary with the -discover option to produce the following usage:
 
