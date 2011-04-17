@@ -4,7 +4,7 @@ RetroSeq has 2 primary modes of opeation:
 
 * Discovery
 * Genotyping
-
+___
 ## Discovery
 In discovery mode, the goal is to find novel TEVs that are not already known. Discovery is a two stage process - initially you find candidate read pairs to support a potential call and then the second stage (or calling), you examine candidate regions for a TEV. You can get the usage for discovery mode by running the binary with the -discover option to produce the following usage:
 
@@ -25,7 +25,23 @@ Usage: retroseq.pl -discover -bam \<string\> -eref \<string\> -output \<string\>
 
 The discovery stage will produce an output file with lists of read pair names per TE type. Multiple discovery stage outputs can be inputted to the calling phase (i.e. to allow parallelisation of the discovery phase).
 
-#Calling
+##Calling
+The calling phase takes one or more outputs from the discovery phase as evidence and calls the Ref- TEV.
+RetroSeq: A tool for discovery and genotyping of transposable elements from short read alignments
+Version: 0.1
+Author: Thomas Keane (thomas.keane@sanger.ac.uk)
+
+Usage: retroseq.pl -call -bam \<string\> -input \<string\> -ref \<string\> -output \<string\> [-cleanup -reads \<int\> -depth \<int\>]
+    
+    -bam            BAM file of paired reads mapped to reference genome
+    -input          Either a single output file from the discover stage OR a prefix of a set of files from discovery to be combined for calling
+    -ref            Fasta of reference genome
+    -output         Output file name (VCF)
+    [-chr           call a particular chromosome only]
+    [-depth         Max average depth of a region to be considered for calling. Default is 200.]
+    [-reads         It is the minimum number of reads required to make a call. Default is 5. Parameter is optional.]
+    [-q             Minimum mapping quality for a read mate that anchors the insertion call. Default is 30. Parameter is optional.]
+    [-cleanup       Remove intermediate output files (yes/no). Default is yes.]
 
 ## Genotyping
 In genotyping mode, the goal is to take a set of known TEVs and determine if they are also present in the sample sequenced.
