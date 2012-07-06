@@ -1,26 +1,32 @@
-RetroSeq is a tool for discovery and genotyping of transposable element variants (TEVs) (also known as mobile element insertions) from next-gen sequencing reads aligned to a reference genome in [BAM](http://samtools.sourceforge.net) format. The goal is to call TEVs that are not present in the reference genome but present in the sample that has been sequenced (Ref-). 
+RetroSeq is a tool for discovery and genotyping of transposable element variants (TEVs) (also known as mobile element insertions) from next-gen sequencing reads aligned to a reference genome in [BAM](http://samtools.sourceforge.net) format. The goal is to call TEVs that are not present in the reference genome but present in the sample that has been sequenced (Ref-). It should be noted that RetroSeq can be used to locate any class of viral insertion in any species where whole-genome sequencing data with a suitable reference genome is available.
 
 If you want to find if a transposable element that is present in the reference genome is not found in your sample (a deletion in structural variation terminology), then you should use a structural variation deletion caller such as [Breakdancer](http://www.nature.com/nmeth/journal/v6/n9/abs/nmeth.1363.html).
 
-RetroSeq is a two phase process, the first being the read pair discovery phase where discorandant mate pairs are detected and assigned to a TE class (Alu, SINE, LINE, etc.) by using either the annotated TE elements in the reference and/or aligned with Exonerate (Slater and Birney, 2005) to the supplied library of viral sequences.
+RetroSeq is a two phase process, the first being the read pair discovery phase where discorandant mate pairs are detected and assigned to a TE class (Alu, SINE, LINE, etc.) by using either the annotated TE elements in the reference and/or aligned with [Exonerate](http://www.ebi.ac.uk/~guy/exonerate/) to the supplied library of viral sequences.
 
-## Discovery
-In discovery mode, the goal is to find novel TEVs that are not already known. Discovery is a two stage process - initially you find candidate read pairs to support a potential call and then the second stage (or calling), you examine candidate regions for a TEV. You can get the usage for discovery mode by running the binary with the -discover option to produce the following usage:
+## 1 Discovery Phase
+The goal here is to pass through the BAM and identify discordant read pairs that might support a TE insertion. You can either supply a tab delimited file specifying a set of TE types (e.g. Alu, LINE etc.) and the corresponding BED file of locations where these are in the reference genome (-refTEs parameter). Alternatively, you can provide a tab delimited file specifying a set of viral/TE types and the corresponding fasta file with a set of consensus sequences for these (-eref parameter).
 
 RetroSeq: A tool for discovery and genotyping of transposable elements from short read alignments
-Version: 0.1
+
+Version: 1.2
 Author: Thomas Keane (thomas.keane@sanger.ac.uk)
 
-Usage: retroseq.pl -discover -bam \<string\> -eref \<string\> -output \<string\> [-q \<int\>] [-id \<int\>] [-len \<int\> -clean \<yes/no\>]
+Usage: /nfs/users/nfs_t/tk2/code/RetroSeqCheckouts/master/RetroSeq/bin/retroseq.pl -discover -bam <string> -eref <string> -output <string> [-srmode] [-q <int>] [-id <int>] [-len <int> -noclean]
     
     -bam        BAM file of paired reads mapped to reference genome
-    -eref       Tab delimited file with each line consisting of transposon name/ID and the corresponding fasta file of reference sequences (e.g. SINE   /home/me/refs/SINE.fasta)
     -output     Output file to store candidate supporting reads (required for calling step)
+    [-eref      Tab file with list of transposon types and the corresponding fasta file of reference sequences (e.g. SINE   /home/me/refs/SINE.fasta). Required when the -align option is used.]
+    [-refTEs    Tab file with TE type and BED file of reference elements. These will be used to quickly assign discordant reads the TE types and avoid alignment. Using this will speed up discovery dramatically.]
+    [-srmode   Search for split reads in the BAM file]
+    [-minclip]  Minimum length of soft clippped portion of read to be considered for split-read analysis. Default is 30bp.
     [-noclean   Do not remove intermediate output files. Default is to cleanup.]
     [-q         Minimum mapping quality for a read mate that anchors the insertion call. Default is 30. Parameter is optional.]
-    [-id        Minmum percent ID for a match of a read to the transposon references. Default is 90.]
-    [-len       Miniumum length of a hit to the transposon references. Default is 36bp.]
+    [-id        Minimum percent ID for a match of a read to the transposon references. Default is 90.]
+    [-len       Minimum length of a hit to the transposon references. Default is 36bp.]
     [-rgs       Comma separated list of readgroups to operate on. Default is all.]
+    [-exd       Fofn of BED files of regions where discordant mates falling into will be excluded e.g. simple repeats, centromeres, telomeres]
+    [-align     Do the computational expensive exonerate PE discordant mate alignment step]
 
 The discovery stage will produce an output file with lists of read pair names per TE type. Multiple discovery stage outputs can be inputted to the calling phase (i.e. to allow parallelisation of the discovery phase).
 
