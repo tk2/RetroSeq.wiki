@@ -1,4 +1,6 @@
-RetroSeq is a tool for discovery and genotyping of transposable element variants (TEVs) from short read alignments aligned to a reference genome. It is aimed at calling TEVs that are not present in the reference genome but present in the sample that has been sequenced (Ref-). If you want to call the absence of elements in the sample you've sequenced, then you should use a structural variation deletion caller such as Breakdancer ([[http://www.nature.com/nmeth/journal/v6/n9/abs/nmeth.1363.html]]).
+RetroSeq is a tool for discovery and genotyping of transposable element variants (TEVs) (also known as mobile element insertions) from next-gen sequencing reads aligned to a reference genome in [BAM](http://samtools.sourceforge.net) format. The goal is to call TEVs that are not present in the reference genome but present in the sample that has been sequenced (Ref-). 
+
+If you want to find if a transposable element that is present in the reference genome is not found in your sample (a deletion in structural variation terminology), then you should use a structural variation deletion caller such as Breakdancer ([[http://www.nature.com/nmeth/journal/v6/n9/abs/nmeth.1363.html]]).
 
 RetroSeq has 2 primary modes of opeation:
 
