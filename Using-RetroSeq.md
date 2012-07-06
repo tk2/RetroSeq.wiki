@@ -66,7 +66,8 @@ Usage: retroseq.pl -call -bam <string> -input <string> -ref <string> -output <st
 ## Interpreting the output
 RetroSeq produces a VCF file of calls like this:
 
-> \##fileformat=VCFv4.0
+`##fileformat=VCFv4.0`
+##fileformat=VCFv4.0
 \##source=RetroSeq v0.2
 \##INFO=<ID=SVTYPE,Number=1,Type=String,Description="Type of structural variant">
 ##INFO=<ID=MEINFO,Number=4,Type=String,Description="Mobile element info of the form NAME,START,END,POLARITY">
