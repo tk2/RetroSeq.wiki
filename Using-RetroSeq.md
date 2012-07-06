@@ -8,6 +8,8 @@ RetroSeq is a two phase process, the first being the read pair discovery phase w
 
 RetroSeq requires that [samtools](http://samtools.sourceforge.net), [windowBED](http://code.google.com/p/bedtools/), and optionally [Exonerate](http://www.ebi.ac.uk/~guy/exonerate/) are in the path. It will check for these and verify the version is sufficiently recent.
 
+NOTE: RetroSeq has been primarily tested on BAM files produced by [MAQ](http://maq.sourceforge.net/) and [BWA](http://bio-bwa.sourceforge.net/)
+
 ## 1 Discovery Phase
 The goal here is to pass through the BAM and identify discordant read pairs that might support a TE insertion. You can either supply a tab delimited file specifying a set of TE types (e.g. Alu, LINE etc.) and the corresponding BED file of locations where these are in the reference genome (-refTEs parameter). Alternatively, you can provide a tab delimited file specifying a set of viral/TE types and the corresponding fasta file with a set of consensus sequences for these (-eref parameter).
 
