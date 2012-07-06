@@ -4,6 +4,10 @@ If you want to find if a transposable element that is present in the reference g
 
 RetroSeq is a two phase process, the first being the read pair discovery phase where discorandant mate pairs are detected and assigned to a TE class (Alu, SINE, LINE, etc.) by using either the annotated TE elements in the reference and/or aligned with [Exonerate](http://www.ebi.ac.uk/~guy/exonerate/) to the supplied library of viral sequences.
 
+## Software Requirements
+
+RetroSeq requires that [samtools](http://samtools.sourceforge.net), [windowBED](http://code.google.com/p/bedtools/), and optionally [Exonerate](http://www.ebi.ac.uk/~guy/exonerate/) are in the path. It will check for these and verify the version is sufficiently recent.
+
 ## 1 Discovery Phase
 The goal here is to pass through the BAM and identify discordant read pairs that might support a TE insertion. You can either supply a tab delimited file specifying a set of TE types (e.g. Alu, LINE etc.) and the corresponding BED file of locations where these are in the reference genome (-refTEs parameter). Alternatively, you can provide a tab delimited file specifying a set of viral/TE types and the corresponding fasta file with a set of consensus sequences for these (-eref parameter).
 
