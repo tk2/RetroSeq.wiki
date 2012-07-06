@@ -66,10 +66,9 @@ Usage: retroseq.pl -call -bam <string> -input <string> -ref <string> -output <st
 ## Interpreting the output
 RetroSeq produces a VCF file of calls like this:
 
-`##fileformat=VCFv4.0`
-##fileformat=VCFv4.0
-\##source=RetroSeq v0.2
-\##INFO=<ID=SVTYPE,Number=1,Type=String,Description="Type of structural variant">
+`##fileformat=VCFv4.0
+##source=RetroSeq v0.2
+##INFO=<ID=SVTYPE,Number=1,Type=String,Description="Type of structural variant">
 ##INFO=<ID=MEINFO,Number=4,Type=String,Description="Mobile element info of the form NAME,START,END,POLARITY">
 ##ALT=<ID=INS:ME,Type=String,Description="Insertion of a mobile element">
 ##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
@@ -80,7 +79,7 @@ RetroSeq produces a VCF file of calls like this:
 ##INFO=<ID=REPEATMASKER,Number=0,Type=Flag,Description="Overlaps with a reference ME element">
 #CHROM  POS     ID      REF     ALT     QUAL    FILTER  INFO    FORMAT  NA12891
 10      135035407       .       G       <INS:ME>        15      .       MEINFO=Alu,135035407,135035408,NA;NOT_VALIDATED;SVTYPE=INS      GT:GQ:FL        1/1:15:5
-11      98774710        .       A       <INS:ME>        37      .       MEINFO=Alu,98774710,98774711,NA;NOT_VALIDATED;SVTYPE=INS        GT:GQ:FL        1/1:37:8
-> 
+11      98774710        .       A       <INS:ME>        37      .       MEINFO=Alu,98774710,98774711,NA;NOT_VALIDATED;SVTYPE=INS        GT:GQ:FL        1/1:37:8`
+ 
 
 ## Example usage on human data
