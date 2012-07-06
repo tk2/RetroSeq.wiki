@@ -8,7 +8,7 @@ RetroSeq is a two phase process, the first being the read pair discovery phase w
 
 RetroSeq requires that [samtools](http://samtools.sourceforge.net), [windowBED](http://code.google.com/p/bedtools/), and optionally [Exonerate](http://www.ebi.ac.uk/~guy/exonerate/) are in the path. It will check for these and verify the version is sufficiently recent.
 
-NOTE: RetroSeq has been primarily tested on BAM files produced by [MAQ](http://maq.sourceforge.net/) and [BWA](http://bio-bwa.sourceforge.net/)
+NOTE: RetroSeq has been primarily tested on BAM files produced by [MAQ](http://maq.sourceforge.net/) and [BWA](http://bio-bwa.sourceforge.net/). There is no guarantee it will work on BAM files from other aligners.
 
 ## 1 Discovery Phase
 The goal here is to pass through the BAM and identify discordant read pairs that might support a TE insertion. You can either supply a tab delimited file specifying a set of TE types (e.g. Alu, LINE etc.) and the corresponding BED file of locations where these are in the reference genome (-refTEs parameter). Alternatively, you can provide a tab delimited file specifying a set of viral/TE types and the corresponding fasta file with a set of consensus sequences for these (-eref parameter).
@@ -34,25 +34,33 @@ Usage: /nfs/users/nfs_t/tk2/code/RetroSeqCheckouts/master/RetroSeq/bin/retroseq.
     [-exd       Fofn of BED files of regions where discordant mates falling into will be excluded e.g. simple repeats, centromeres, telomeres]
     [-align     Do the computational expensive exonerate PE discordant mate alignment step]
 
-The discovery stage will produce an output file with lists of read pair names per TE type. Multiple discovery stage outputs can be inputted to the calling phase (i.e. to allow parallelisation of the discovery phase).
+The discovery stage will produce an output file (specified by the -output parameter) with lists of read pair names per TE type. Multiple discovery stage outputs can be inputted to the calling phase (i.e. to allow parallelisation of the discovery phase).
 
 ##Calling
-The calling phase takes one or more outputs from the discovery phase as evidence and calls the Ref- TEV.
+The calling phase takes one or more outputs from the discovery phase, clusters the reads, and carries out various checks on the breakpoints to decide if a TEV is present.
+
 RetroSeq: A tool for discovery and genotyping of transposable elements from short read alignments
-Version: 0.1
+
+Version: 1.2
 Author: Thomas Keane (thomas.keane@sanger.ac.uk)
 
-Usage: retroseq.pl -call -bam \<string\> -input \<string\> -ref \<string\> -output \<string\> [-cleanup -reads \<int\> -depth \<int\>]
+Usage: /nfs/users/nfs_t/tk2/code/RetroSeqCheckouts/master/RetroSeq/bin/retroseq.pl -call -bam <string> -input <string> -ref <string> -output <string> [-srinput <SR candidates file> -filter <BED file> -cleanup -reads <int> -depth <int> -hets]
     
-    -bam            BAM file of paired reads mapped to reference genome
-    -input          Either a single output file from the discover stage OR a prefix of a set of files from discovery to be combined for calling
+    -bam            BAM file OR BAM fofn
+    -input          Either a single output file from the PE discover stage OR a prefix of a set of files from discovery to be combined for calling OR a fofn of discovery stage output files
     -ref            Fasta of reference genome
     -output         Output file name (VCF)
-    [-chr           call a particular chromosome only]
+    [-srinput       Either a single output from split-read discovery stage OR a prefix of a set of files to be combined for calling (will trigger split-read calling to run)]
+    [-hets          Call heterozygous insertions. Default is homozygous.]
+    [-orientate     Attempt to predicate the orientation of the calls. Default is no.]
+    [-filter        Tab file with TE type and BED file of reference elements. These will be filtered out from the calling.]
+    [-region        Call a particular chromosome only (chr) OR region (chr:start-end) only]
     [-depth         Max average depth of a region to be considered for calling. Default is 200.]
     [-reads         It is the minimum number of reads required to make a call. Default is 5. Parameter is optional.]
     [-q             Minimum mapping quality for a read mate that anchors the insertion call. Default is 30. Parameter is optional.]
-    [-cleanup       Remove intermediate output files (yes/no). Default is yes.]
+    [-ignoreRGs     Single read group name OR a file of readgroups that should be ignored. Default is none.]
+    [-novel]    Call novel sequence insertions also (from non-TE mate pairs)
+    [-noclean       Do not remove intermediate output files. Default is to cleanup.]
 
-## Genotyping
-In genotyping mode, the goal is to take a set of known TEVs and determine if they are also present in the sample sequenced.
+
+## Interpreting the output
