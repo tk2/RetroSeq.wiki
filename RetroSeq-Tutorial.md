@@ -64,10 +64,10 @@ Usage: retroseq.pl -call -bam <string> -input <string> -ref <string> -output <st
 
 
 ## Interpreting the output
-RetroSeq produces a VCF file of calls like this:
+The final TE calls from RetroSeq are in VCF format (http://vcftools.sourceforge.net/). The calls are annotated with information on number of supporting reads (GQ tag). The FL tag ranges from 1-8 and gives information on the breakpoint with 8 being the most confident calls and lower values indicating calls that don’t meet the breakpoint criteria for reasons such as lack of 5’ or 3’ reads. The example in Fig. 1 shows two human Alu calls, one with a GQ of 15 and FL of 5 and the other has a GQ of 37 and FL of 8 (highly confident).
 
 ```##fileformat=VCFv4.0
-##source=RetroSeq v0.2
+##source=RetroSeq v1.2
 ##INFO=<ID=SVTYPE,Number=1,Type=String,Description="Type of structural variant">
 ##INFO=<ID=MEINFO,Number=4,Type=String,Description="Mobile element info of the form NAME,START,END,POLARITY">
 ##ALT=<ID=INS:ME,Type=String,Description="Insertion of a mobile element">
@@ -81,6 +81,6 @@ RetroSeq produces a VCF file of calls like this:
 10      135035407       .       G       <INS:ME>        15      .       MEINFO=Alu,135035407,135035408,NA;NOT_VALIDATED;SVTYPE=INS      GT:GQ:FL        1/1:15:5
 11      98774710        .       A       <INS:ME>        37      .       MEINFO=Alu,98774710,98774711,NA;NOT_VALIDATED;SVTYPE=INS        GT:GQ:FL        1/1:37:8
 ```
- 
 
 ## Example usage on human data
+
