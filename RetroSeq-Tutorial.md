@@ -85,5 +85,25 @@ The final TE calls from RetroSeq are in VCF format (http://vcftools.sourceforge.
 ## Example usage on human data
 To run RetroSeq on a human sample you will need:
 * BAM file of you reads mapped to the human reference
-* BED files of the locations in the reference of the TE types you want to call
-* Optional BED file of regions to ignore (e.g. telomeres, centromeres, reference gaps etc)
+* BED files of the locations in the reference of the TE types you want to call (1)
+* Optional file of BED file names with regions to ignore (e.g. telomeres, centromeres, reference gaps etc) (2)
+* Reference fasta file
+
+(1) The BED files should be listed together in a single tab delimited file giving the TE type and BED location e.g. types.tab
+
+Alu    /home/me/data/Alu.bed
+L1    /home/me/data/L1.bed
+
+(2) A file of file names where each file is a BED file with regions to ignore e.g. exclude_regions.fofn
+
+hg19.fa.satellites.bed
+hg19.fa.simple_repeat.bed
+hg19.fa.centromeres.bed
+
+Command 1 - read pair discovery
+perl retroseq.pl -discover -bam mysample.bam -output mysample.candidates.tab -refTEs types.tab -exd exclude_regions.fofn
+
+Command 2 - TE calling
+perl retroseq.pl -call -bam mysample.bam -input mysample.candidates.tab -ref hg19.fa -output mysample.vcf -hets -filter types.tab -reads 10 -depth 400
+
+This will produce a VCF file calls mysample.vcf.PE with the final calls.
