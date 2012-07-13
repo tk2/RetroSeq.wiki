@@ -91,8 +91,9 @@ To run RetroSeq on a human sample you will need:
 
 (1) The BED files should be listed together in a single tab delimited file giving the TE type and BED location e.g. types.tab
 
-Alu    /home/me/data/Alu.bed
+```Alu    /home/me/data/Alu.bed
 L1    /home/me/data/L1.bed
+```
 
 (2) A file of file names where each file is a BED file with regions to ignore e.g. exclude_regions.fofn
 
