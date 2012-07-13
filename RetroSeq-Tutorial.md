@@ -83,4 +83,7 @@ The final TE calls from RetroSeq are in VCF format (http://vcftools.sourceforge.
 ```
 
 ## Example usage on human data
-
+To run RetroSeq on a human sample you will need:
+* BAM file of you reads mapped to the human reference
+* BED files of the locations in the reference of the TE types you want to call
+* Optional BED file of regions to ignore (e.g. telomeres, centromeres, reference gaps etc)
