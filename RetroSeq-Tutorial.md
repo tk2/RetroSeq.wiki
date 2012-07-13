@@ -98,14 +98,18 @@ L1    /home/me/data/L1.bed
 
 (2) A file of file names where each file is a BED file with regions to ignore e.g. exclude_regions.fofn
 
+```
 hg19.fa.satellites.bed
 hg19.fa.simple_repeat.bed
 hg19.fa.centromeres.bed
+```
 
 Command 1 - read pair discovery
+```
 perl retroseq.pl -discover -bam mysample.bam -output mysample.candidates.tab -refTEs types.tab -exd exclude_regions.fofn
-
+```
 Command 2 - TE calling
+```
 perl retroseq.pl -call -bam mysample.bam -input mysample.candidates.tab -ref hg19.fa -output mysample.vcf -hets -filter types.tab -reads 10 -depth 400
-
+```
 This will produce a VCF file calls mysample.vcf.PE with the final calls.
