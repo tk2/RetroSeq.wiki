@@ -110,6 +110,6 @@ perl retroseq.pl -discover -bam mysample.bam -output mysample.candidates.tab -re
 ```
 Command 2 - TE calling
 ```
-perl retroseq.pl -call -bam mysample.bam -input mysample.candidates.tab -ref hg19.fa -output mysample.vcf -hets -filter types.tab -reads 10 -depth 400
+perl retroseq.pl -call -bam mysample.bam -input mysample.candidates.tab -ref hg19.fa -output mysample.out -hets -filter types.tab -reads 10 -depth 400
 ```
-This will produce a VCF file calls mysample.vcf.PE with the final calls.
+This will produce a VCF file calls mysample.out.PE.vcf with the final calls. Remember to filter the final VCF file for proximity to reference copies of Alu and L1. It is suggested to filter out any calls less than the average fragment size of the sequencing libraries. 
