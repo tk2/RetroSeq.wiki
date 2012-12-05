@@ -18,8 +18,8 @@ ftp://ftp-mouse.sanger.ac.uk/other/tk2/RetroSeq/hg19/hg19_probes.tgz
 # Discovery Phase
 
 The command lines used for the discovery stages were:
-`retroseq.pl -discover -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12878.clean.dedup.recal.bam -output CEUTrio.HiSeq.WGS.b37_decoy.NA12878.clean.dedup.recal.bam.candidates.tab -refTEs ref_types.tab -eref probes.tab -align
-retroseq.pl -discover -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12891.clean.dedup.recal.bam -output CEUTrio.HiSeq.WGS.b37_decoy.NA12891.clean.dedup.recal.bam.candidates.tab -refTEs ref_types.tab -eref probes.tab -align
-retroseq.pl -discover -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam -output CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam.candidates.tab -refTEs ref_types.tab -eref probes.tab -align`
+`retroseq.pl -discover -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12878.clean.dedup.recal.bam -output CEUTrio.HiSeq.WGS.b37_decoy.NA12878.clean.dedup.recal.bam.candidates.tab -refTEs ref_types.tab -eref probes.tab -align`
+`retroseq.pl -discover -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12891.clean.dedup.recal.bam -output CEUTrio.HiSeq.WGS.b37_decoy.NA12891.clean.dedup.recal.bam.candidates.tab -refTEs ref_types.tab -eref probes.tab -align`
+`retroseq.pl -discover -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam -output CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam.candidates.tab -refTEs ref_types.tab -eref probes.tab -align`
 
 # Calling Phase
