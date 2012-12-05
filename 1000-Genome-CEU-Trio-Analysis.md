@@ -13,4 +13,13 @@ The Alu and L1 BED files are derived directly from [Repeatmasker](http://www.rep
 ftp://ftp-mouse.sanger.ac.uk/other/tk2/RetroSeq/hg19/
 
 Also, we used Alu and L1 sequence files to increase the sensitivity of the discover stage. These were derived directly from [Repbase](http://www.girinst.org/repbase/). A copy of the files used is here:
- 
+ftp://ftp-mouse.sanger.ac.uk/other/tk2/RetroSeq/hg19/hg19_probes.tgz
+
+# Discovery Phase
+
+The command lines used for the discovery stages were:
+`retroseq.pl -discover -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12878.clean.dedup.recal.bam -output CEUTrio.HiSeq.WGS.b37_decoy.NA12878.clean.dedup.recal.bam.candidates.tab -refTEs ref_types.tab -eref probes.tab -align
+retroseq.pl -discover -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12891.clean.dedup.recal.bam -output CEUTrio.HiSeq.WGS.b37_decoy.NA12891.clean.dedup.recal.bam.candidates.tab -refTEs ref_types.tab -eref probes.tab -align
+retroseq.pl -discover -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam -output CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam.candidates.tab -refTEs ref_types.tab -eref probes.tab -align`
+
+# Calling Phase
