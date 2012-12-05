@@ -41,9 +41,15 @@ The final calls were filtered in two ways to produce the final callsets.
 First remove calls that are very close to reference annotated repeat elements. This was done using [bedtools](http://code.google.com/p/bedtools/) 'window' command:
 
 **Alu**
+
 bedtools window -b Alu.bed -a CEUTrio.HiSeq.WGS.b37_decoy.NA12878.clean.dedup.recal.bam.Alu.vcf -v -w 100 > NA12878.ref-filtered.Alu.vcf
 
 **L1**
+
 bedtools intersect -b  Alu.bed -a EUTrio.HiSeq.WGS.b37_decoy.$i.clean.dedup.recal.bam.L1.rm_ref.vcf -v >  NA12878.ref_filtered_alu.L1.vcf
 bedtools window -b L1_HS.bed -a NA12878.ref_filtered_alu.L1.vcf -v -w 200 > NA12878.ref_filtered_alu.ref_filtered_L1.L1.vcf
 
+Finally, we selected calls from the VCF file with the following INFO tags:
+
+FL=6 & GQ>=28
+FL=7 & GQ>=20
