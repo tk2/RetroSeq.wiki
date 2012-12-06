@@ -52,5 +52,7 @@ bedtools window -b L1_HS.bed -a NA12878.ref_filtered_alu.L1.vcf -v -w 200 > NA12
 Finally, we selected calls from the VCF file with the following INFO tags:
 
 FL=6 & GQ>=28
+
 FL=7 & GQ>=20
+
 FL=8 & GQ>=20
