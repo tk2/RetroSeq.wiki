@@ -25,6 +25,12 @@ retroseq.pl -discover -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12891.clean.dedup.recal
 
 retroseq.pl -discover -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam -output CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam.candidates.tab -refTEs ref_types.tab -eref probes.tab -align
 
+The -refTEs input file should be in the format <TE_name><tab><BED file of locations>:
+```
+Alu    /home/me/data/Alu.bed
+L1    /home/me/data/L1.bed
+```
+
 # Calling Phase
 The command lines used for the calling phase were:
 
