@@ -31,6 +31,12 @@ Alu    /home/me/data/Alu.bed
 L1    /home/me/data/L1.bed
 ```
 
+The -eref option input file should be in the format <TE_name><tab><Fasta file of sequences>:
+```
+Alu    /home/me/data/Alu.fasta
+L1    /home/me/data/L1.fasta
+```
+
 # Calling Phase
 The command lines used for the calling phase were:
 
