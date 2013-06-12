@@ -40,11 +40,11 @@ L1    /home/me/data/L1.fasta
 # Calling Phase
 The command lines used for the calling phase were:
 
-retroseq.pl -call -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12878.clean.dedup.recal.bam -input CEUTrio.HiSeq.WGS.b37_decoy.NA12878.clean.dedup.recal.bam.candidates.tab.nounknown -ref hs37d5.fa -output CEUTrio.HiSeq.WGS.b37_decoy.NA12878.clean.dedup.recal.bam.vcf -filter ref_types.tab -reads 10 -depth 400
+retroseq.pl -call -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12878.clean.dedup.recal.bam -input CEUTrio.HiSeq.WGS.b37_decoy.NA12878.clean.dedup.recal.bam.candidates.tab -ref hs37d5.fa -output CEUTrio.HiSeq.WGS.b37_decoy.NA12878.clean.dedup.recal.bam.vcf -filter ref_types.tab -reads 10 -depth 400
 
-retroseq.pl -call -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12891.clean.dedup.recal.bam -input CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam.candidates.tab.nounknown -ref hs37d5.fa -output CEUTrio.HiSeq.WGS.b37_decoy.NA12891.clean.dedup.recal.bam.vcf -filter ref_types.tab -reads 10 -depth 400
+retroseq.pl -call -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12891.clean.dedup.recal.bam -input CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam.candidates.tab -ref hs37d5.fa -output CEUTrio.HiSeq.WGS.b37_decoy.NA12891.clean.dedup.recal.bam.vcf -filter ref_types.tab -reads 10 -depth 400
 
-retroseq.pl -call -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam -input CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam.candidates.tab.nounknown -ref hs37d5.fa -output CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam.vcf -filter ref_types.tab -reads 10 -depth 400
+retroseq.pl -call -bam CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam -input CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam.candidates.tab -ref hs37d5.fa -output CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam.vcf -filter ref_types.tab -reads 10 -depth 400
 
 # Final Call Filtering
 
