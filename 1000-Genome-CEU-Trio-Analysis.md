@@ -4,7 +4,7 @@ The BAM files used in this analysis are available from:
 
 ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/working/20120117_ceu_trio_b37_decoy/
 
-A copy of the calls used in our [Bioinformatics](http://bioinformatics.oxfordjournals.org/content/29/3/389.abstract) paper are on our [ftp site](ftp://ftp-mouse.sanger.ac.uk/other/tk2/RetroSeq/). The version of RetroSeq used to produce the comparison table in the paper was [v1.31](https://github.com/tk2/RetroSeq/releases/v1.31).
+A copy of the calls used in our [Bioinformatics](http://bioinformatics.oxfordjournals.org/content/29/3/389.abstract) paper are on our [ftp site](ftp://ftp-mouse.sanger.ac.uk/other/tk2/RetroSeq/). The version of RetroSeq used to produce the comparison table in the paper was [v1.32](https://github.com/tk2/RetroSeq/releases/v1.32).
 
 # Reference Files
 
