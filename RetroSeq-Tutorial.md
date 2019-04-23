@@ -44,14 +44,13 @@ RetroSeq: A tool for discovery and genotyping of transposable elements from shor
 Version: 1.2
 Author: Thomas Keane (thomas.keane@sanger.ac.uk)
 
-Usage: retroseq.pl -call -bam <string> -input <string> -ref <string> -output <string> [-srinput <SR candidates file> -filter <BED file> -cleanup -reads <int> -depth <int> -hets]
+Usage: retroseq.pl -call -bam <string> -input <string> -ref <string> -output <string> [-srinput <SR candidates file> -filter <BED file> -cleanup -reads <int> -depth <int>]
     
     -bam            BAM file OR BAM fofn
     -input          Either a single output file from the PE discover stage OR a prefix of a set of files from discovery to be combined for calling OR a fofn of discovery stage output files
     -ref            Fasta of reference genome
     -output         Output file name (VCF)
     [-srinput       Either a single output from split-read discovery stage OR a prefix of a set of files to be combined for calling (will trigger split-read calling to run)]
-    [-hets          Call heterozygous insertions. Default is homozygous.]
     [-orientate     Attempt to predicate the orientation of the calls. Default is no.]
     [-filter        Tab file with TE type and BED file of reference elements. These will be filtered out from the calling.]
     [-region        Call a particular chromosome only (chr) OR region (chr:start-end) only]
@@ -110,6 +109,6 @@ perl retroseq.pl -discover -bam mysample.bam -output mysample.candidates.tab -re
 ```
 Command 2 - TE calling
 ```
-perl retroseq.pl -call -bam mysample.bam -input mysample.candidates.tab -ref hg19.fa -output mysample.out -hets -filter types.tab -reads 10 -depth 400
+perl retroseq.pl -call -bam mysample.bam -input mysample.candidates.tab -ref hg19.fa -output mysample.out -filter types.tab -reads 10 -depth 400
 ```
 This will produce a VCF file calls mysample.out.PE.vcf with the final calls. Remember to filter the final VCF file for proximity to reference copies of Alu and L1. It is suggested to filter out any calls less than the average fragment size of the sequencing libraries. 
